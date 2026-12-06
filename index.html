@@ -272,9 +272,6 @@
     transition:color .2s,border-color .2s,background .2s;
   }
   .brand b{color:#ff5a47;font-weight:900;text-shadow:0 0 16px rgba(255,90,70,.95);}
-  /* 사이트가 멈춰 있는 동안: 글자는 두되 누를 수 없게 (화살표도 뗀다) */
-  .brand.off{cursor:default;}
-  .brand.off::after{content:none;}
   .brand::after{content:'↗';font-size:.78em;letter-spacing:0;opacity:.8;}
   @keyframes brandGlow{
     0%,100%{box-shadow:0 0 18px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.3);}
@@ -698,13 +695,13 @@
 <!-- ================= 시작 화면 ================= -->
 <div class="screen show" id="start">
   <!--
-    겜토피아 바로가기는 잠시 꺼 둔다.
-    2026-12-05 Vercel 무료 요금제 한도 초과로 팀 전체가 멈춰서
-    https://tribe-gametopia.vercel.app 가 402 를 돌려준다 (해제 예정 2027-01-04).
-    사이트가 살아나면 아래 span 을 이 한 줄로 되돌리면 된다:
-    <a class="brand" href="https://tribe-gametopia.vercel.app" target="_blank" rel="noopener noreferrer"><b>GAMETOPIA</b></a>
+    겜토피아 바로가기는 Cloudflare 미러를 가리킨다.
+    2026-12-05 Vercel 무료 요금제 한도 초과로 TRIBE 팀 전체가 멈춰
+    tribe-gametopia.vercel.app 가 402 를 돌려주는 상태다 (해제 예정 2027-01-04).
+    같은 사이트가 Cloudflare Workers 에 미러로 올라가 있어 그쪽으로 보낸다.
+    Vercel 이 살아나면 href 만 https://tribe-gametopia.vercel.app 로 되돌리면 된다.
   -->
-  <span class="brand off"><b>GAMETOPIA</b></span>
+  <a class="brand" href="https://tribe-gametopia.zombie-killer-match.workers.dev/" target="_blank" rel="noopener noreferrer"><b>GAMETOPIA</b></a>
   <h1>폐교 : <em>좀비 킬러</em></h1>
   <div class="tagline">Abandoned School — Survive the Night</div>
 
